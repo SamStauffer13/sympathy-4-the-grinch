@@ -109,18 +109,28 @@
       #cast button:hover, #cast button:focus-visible { transform: translateY(-4%); border-color: #00f0ff; outline: none; }
       #cast button[aria-pressed='true'] { border-color: #39ff14; background: rgba(57, 255, 20, 0.12); box-shadow: 0.1em 0.1em #ff2bd6; }
       @media (prefers-reduced-motion: reduce) { #cast button { transition: none; } #cast button:hover { transform: none; } }
+      /* the clue card: candy-cane edge, holly in the corners */
       #clue {
-        position: relative; margin-top: calc(2.5 * var(--m)); padding: calc(3.5 * var(--m)) calc(5 * var(--m)) calc(2.8 * var(--m));
-        max-width: 85%; box-sizing: border-box; background: #12001f; border: max(3px, calc(0.5 * var(--m))) solid #39ff14;
-        border-radius: calc(2 * var(--m)); box-shadow: max(4px, var(--m)) max(4px, var(--m)) #ff2bd6;
+        position: relative; margin-top: calc(2.5 * var(--m)); padding: calc(4.5 * var(--m)) calc(4 * var(--m)) calc(3.5 * var(--m));
+        max-width: 92%; box-sizing: border-box; border: max(6px, calc(1.4 * var(--m))) solid transparent; border-radius: calc(3 * var(--m));
+        background: radial-gradient(ellipse at 50% 0%, #17663a, #07301a) padding-box,
+          repeating-linear-gradient(45deg, #d7192d 0 10px, #fff 10px 20px) border-box;
+        box-shadow: 0 0 calc(5 * var(--m)) rgba(255, 214, 102, 0.6);
         animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
       }
+      #clue::before, #clue::after { position: absolute; bottom: 0; font-size: clamp(22px, calc(5 * var(--u)), 56px); line-height: 1; }
+      #clue::before { content: '🎄'; left: 0; transform: translate(-55%, 35%); }
+      #clue::after { content: '🎁'; right: 0; transform: translate(55%, 35%); }
       #clue span {
-        position: absolute; top: 0; left: 50%; transform: translate(-50%, -55%); white-space: nowrap;
-        padding: calc(0.5 * var(--m)) calc(2.5 * var(--m)); border-radius: 999px; background: #ff2bd6; color: #fff;
+        position: absolute; top: 0; left: 50%; transform: translate(-50%, -65%); white-space: nowrap;
+        padding: calc(0.5 * var(--m)) calc(2.5 * var(--m)); border: 2px solid #fff; border-radius: 999px; background: #c1121f; color: #ffd666;
         font-size: clamp(12px, calc(2.4 * var(--u)), 24px); letter-spacing: 0.15em; text-transform: uppercase;
       }
-      #clue strong { font-size: clamp(24px, calc(5.2 * var(--u)), 64px); line-height: 1.1; text-wrap: balance; text-shadow: 0.05em 0.05em #00f0ff; }
+      #clue span::before, #clue span::after { content: '❄'; margin: 0 0.4em; }
+      #clue strong {
+        display: block; white-space: pre-line; color: #fff8e7; font: italic bold clamp(15px, calc(2.9 * var(--u)), 34px)/1.4 Georgia, serif;
+        text-shadow: 0.08em 0.08em #000;
+      }
       @keyframes pop { from { transform: scale(0.4) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
     </style>
   </head>
